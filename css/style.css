@@ -1,0 +1,1140 @@
+/* =========================================================
+   StudyNest - Student Learning Resource Platform
+   Stylesheet (HTML + CSS only)
+
+   This file is written "mobile first":
+   1. The main styles are for small screens (phones).
+   2. Media queries at the bottom add changes for
+      tablets (768px and wider) and desktops (1024px and wider).
+
+   TABLE OF CONTENTS
+    1.  Colour variables
+    2.  Reset and base styles
+    3.  Reusable pieces (container, buttons, tags, titles)
+    4.  Header and navigation      (FLEXBOX)
+    5.  Page layout                (CSS GRID)
+    6.  Hero section               (FLEXBOX)
+    7.  Courses                    (CSS GRID + spanning)
+    8.  Learning path              (FLEXBOX + flex-wrap)
+    9.  Info blocks and figures
+   10.  Video tutorials
+   11.  Study tools and audio
+   12.  Resources                  (CSS GRID)
+   13.  FAQ
+   14.  Sidebar
+   15.  Footer                     (CSS GRID + spanning)
+   16.  Responsive design          (MEDIA QUERIES)
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. COLOUR VARIABLES
+   We store our colours once here and reuse them everywhere
+   with var(--name). Change a colour here and it updates
+   across the whole website.
+   --------------------------------------------------------- */
+:root {
+    --primary: #4f46e5;        /* indigo - main brand colour */
+    --primary-dark: #3730a3;   /* darker indigo for hover    */
+    --primary-light: #eef2ff;  /* very light indigo          */
+    --accent: #f59e0b;         /* amber - highlights         */
+    --text: #1f2937;           /* dark grey for body text    */
+    --text-muted: #4b5563;     /* lighter grey for notes     */
+    --background: #f4f6fb;     /* light page background      */
+    --white: #ffffff;
+    --border: #e5e7eb;
+    --dark: #1e1b4b;           /* very dark indigo (footer)  */
+    --radius: 16px;            /* rounded corners            */
+    --shadow: 0 4px 14px rgba(30, 27, 75, 0.08);
+    --shadow-hover: 0 12px 28px rgba(30, 27, 75, 0.16);
+}
+
+
+/* ---------------------------------------------------------
+   2. RESET AND BASE STYLES
+   --------------------------------------------------------- */
+
+/* Include padding and border inside an element's width */
+* {
+    box-sizing: border-box;
+}
+
+/* Smoothly scroll when a navigation link is clicked */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;          /* 16px */
+    line-height: 1.6;         /* space between lines = easier to read */
+    color: var(--text);
+    background-color: var(--background);
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.25;
+    color: #111827;
+    margin-top: 0;
+}
+
+p {
+    margin-top: 0;
+}
+
+a {
+    color: var(--primary);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* A clear outline when using the keyboard (Tab key) */
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* IMAGE SIZING: images and videos never grow wider than their box */
+img,
+video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Stop sections hiding under the header when you jump to them */
+section[id] {
+    scroll-margin-top: 20px;
+}
+
+
+/* ---------------------------------------------------------
+   3. REUSABLE PIECES
+   --------------------------------------------------------- */
+
+/* Keeps content centred and not too wide on big screens */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* "Skip to main content" link - hidden until focused */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    background: var(--accent);
+    color: var(--dark);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    z-index: 200;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 2px solid var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+}
+
+/* HOVER EFFECTS for buttons */
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* Small coloured labels like "Beginner" */
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;     /* fully rounded "pill" shape */
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.tag-beginner {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.tag-intermediate {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.tag-popular {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+/* Spacing between the big sections */
+.section {
+    margin-top: 56px;
+}
+
+/* Section headings with a small amber line underneath */
+.section-title {
+    font-size: 1.75rem;
+    margin-bottom: 12px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background-color: var(--accent);
+}
+
+.section-intro {
+    color: var(--text-muted);
+    max-width: 65ch;          /* about 65 characters per line */
+    margin-bottom: 28px;
+}
+
+.sub-title {
+    margin-top: 36px;
+}
+
+.small-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 10px 0 0;
+}
+
+/* A list with green tick marks instead of bullets */
+.check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+}
+
+.check-list li {
+    padding-left: 28px;
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.check-list li::before {
+    content: "\2713";          /* the tick character */
+    position: absolute;
+    left: 0;
+    color: #059669;
+    font-weight: bold;
+}
+
+
+/* ---------------------------------------------------------
+   4. HEADER AND NAVIGATION  (FLEXBOX)
+   --------------------------------------------------------- */
+.site-header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* FLEXBOX: logo and menu are flex items.
+   On phones they sit on top of each other (column). */
+.header-inner {
+    display: flex;
+    flex-direction: column;     /* stack vertically on phones */
+    align-items: center;        /* centre them horizontally   */
+    gap: 12px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+/* The logo + name is also a flex container */
+.brand {
+    display: flex;
+    align-items: center;        /* line up logo and text vertically */
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;     /* name above tagline */
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.brand-tagline {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* FLEXBOX: the menu links in a row that wraps on small screens */
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;            /* move links to a new line if needed */
+    justify-content: center;    /* centre the links */
+    gap: 6px;
+}
+
+.nav-list a {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* HOVER EFFECT for menu links */
+.nav-list a:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+
+/* ---------------------------------------------------------
+   5. PAGE LAYOUT  (CSS GRID)
+   On phones there is one column: main content, then sidebar.
+   On desktops (see section 16) we switch to two columns.
+   --------------------------------------------------------- */
+.page-layout {
+    display: grid;
+    grid-template-columns: 1fr;   /* one column */
+    gap: 40px;
+    padding-top: 24px;
+    padding-bottom: 56px;
+}
+
+
+/* ---------------------------------------------------------
+   6. HERO SECTION  (FLEXBOX)
+   --------------------------------------------------------- */
+.hero {
+    display: flex;
+    flex-direction: column;       /* text above image on phones */
+    align-items: center;
+    gap: 24px;
+    padding: 28px 20px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);
+    border: 1px solid var(--border);
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--white);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+.hero-text p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* FLEXBOX: two buttons side by side, wrapping if there's no space */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+/* FLEXBOX: three small fact boxes */
+.hero-stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-stats li {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: 1.3rem;
+    color: var(--primary);
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 380px;             /* IMAGE SIZING: not too big on phones */
+}
+
+
+/* ---------------------------------------------------------
+   7. COURSES  (CSS GRID)
+   --------------------------------------------------------- */
+.course-grid {
+    display: grid;
+    grid-template-columns: 1fr;   /* 1 card per row on phones */
+    gap: 24px;
+}
+
+/* Each card uses FLEXBOX (column) so the button always sits at the bottom */
+.course-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;             /* keeps the image inside the rounded corners */
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+/* HOVER EFFECT: the card lifts up */
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: #c7d2fe;
+}
+
+.course-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;         /* every card image has the same shape */
+    object-fit: cover;            /* fill the space without stretching */
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px;
+    flex-grow: 1;                 /* fill the remaining height of the card */
+}
+
+.card-body h3 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.card-body h4 {
+    margin: 4px 0 0;
+    font-size: 1rem;
+}
+
+.card-body p {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* FLEXBOX: small info pills (lessons, hours) */
+.card-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card-meta li {
+    font-size: 0.85rem;
+    padding: 2px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+}
+
+/* Push the button to the bottom of the card */
+.card-body .btn {
+    margin-top: auto;
+}
+
+.featured {
+    border: 2px solid var(--primary);
+}
+
+
+/* ---------------------------------------------------------
+   8. LEARNING PATH  (FLEXBOX + flex-wrap)
+   We use a CSS "counter" to show step numbers 1, 2, 3...
+   --------------------------------------------------------- */
+.path-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;          /* start counting from 0 */
+    display: flex;
+    flex-direction: column;       /* one step per row on phones */
+    gap: 16px;
+}
+
+.path-steps li {
+    counter-increment: step;      /* add 1 for every step */
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.path-steps li:hover {
+    border-top-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+/* Show the number in a circle before each step's content */
+.path-steps li::before {
+    content: counter(step);
+    display: flex;
+    justify-content: center;      /* centre the number horizontally */
+    align-items: center;          /* centre the number vertically   */
+    width: 36px;
+    height: 36px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.path-steps h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.path-steps p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+
+/* ---------------------------------------------------------
+   9. INFO BLOCKS AND FIGURES
+   --------------------------------------------------------- */
+.info-block {
+    display: flex;
+    flex-direction: column;       /* figure above text on phones */
+    gap: 24px;
+    margin-top: 32px;
+    padding: 24px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.diagram {
+    margin: 0;                    /* remove the browser's default figure margin */
+}
+
+.diagram img {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+figcaption {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.info-text ol {
+    padding-left: 20px;
+}
+
+.info-text li {
+    margin-bottom: 6px;
+}
+
+/* A description list laid out with CSS GRID: term | meaning */
+.term-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.term-list dt {
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.term-list dd {
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   10. VIDEO TUTORIALS
+   --------------------------------------------------------- */
+.video-lesson {
+    display: grid;
+    grid-template-columns: 1fr;   /* video above text on phones */
+    gap: 20px;
+    padding: 20px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.video-lesson video {
+    width: 100%;
+    border-radius: 12px;
+    background-color: #000;
+}
+
+.video-info h3 {
+    margin: 10px 0 8px;
+}
+
+
+/* ---------------------------------------------------------
+   11. STUDY TOOLS AND AUDIO
+   --------------------------------------------------------- */
+.tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.tool-card {
+    padding: 24px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.tool-card ol {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.audio-card {
+    background: linear-gradient(135deg, var(--dark), var(--primary));
+    color: #e0e7ff;
+    border: none;
+}
+
+.audio-card h3 {
+    color: var(--white);
+}
+
+.audio-card .small-note {
+    color: #c7d2fe;
+}
+
+.audio-card audio {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* FLEXBOX: study tips as boxes that wrap onto new lines */
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tips-list li {
+    flex: 1 1 160px;              /* grow, shrink, start at 160px wide */
+    padding: 16px 20px;
+    background-color: #fffbeb;
+    border-left: 5px solid var(--accent);
+    border-radius: 10px;
+    color: var(--text-muted);
+}
+
+.tips-list strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+
+/* ---------------------------------------------------------
+   12. RESOURCES  (CSS GRID)
+   --------------------------------------------------------- */
+.resource-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.resource-card {
+    padding: 20px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: box-shadow 0.2s;
+}
+
+.resource-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.resource-card h3 {
+    font-size: 1.1rem;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.resource-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.resource-card li {
+    margin-bottom: 8px;
+}
+
+.resource-card a {
+    text-decoration: none;
+    font-weight: 600;
+    transition: padding-left 0.2s;
+}
+
+/* Add a small arrow before each link */
+.resource-card a::before {
+    content: "\2192  ";           /* the arrow character */
+    color: var(--accent);
+}
+
+/* HOVER EFFECT: the link slides a little to the right */
+.resource-card a:hover {
+    padding-left: 6px;
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   13. FAQ  (details / summary)
+   --------------------------------------------------------- */
+details {
+    margin-bottom: 12px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+summary {
+    padding: 16px 20px;
+    font-weight: 600;
+    cursor: pointer;              /* show a hand so users know it's clickable */
+    border-radius: 12px;
+}
+
+summary:hover {
+    background-color: var(--primary-light);
+}
+
+details[open] summary {
+    color: var(--primary);
+}
+
+details p {
+    margin: 0;
+    padding: 0 20px 16px;
+    color: var(--text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   14. SIDEBAR
+   --------------------------------------------------------- */
+.sidebar {
+    display: flex;
+    flex-direction: column;       /* cards stacked on top of each other */
+    gap: 20px;
+}
+
+.side-card {
+    padding: 20px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.side-card h2 {
+    font-size: 1.15rem;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.side-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.news-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.95rem;
+}
+
+.news-list li:last-child {
+    border-bottom: none;
+}
+
+.news-list time {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* FLEXBOX: task name on the left, date on the right */
+.deadline-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.deadline-list time {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.tip-card {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+}
+
+.tip-card h2 {
+    color: var(--white);
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+.tip-card blockquote {
+    margin: 0;
+    font-style: italic;
+}
+
+.tip-card p {
+    margin: 0;
+}
+
+.quick-links a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.quick-links a:hover {
+    background-color: var(--primary-light);
+}
+
+
+/* ---------------------------------------------------------
+   15. FOOTER  (CSS GRID + spanning)
+   --------------------------------------------------------- */
+.site-footer {
+    background-color: var(--dark);
+    color: #c7d2fe;
+    padding: 48px 0 24px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;   /* one column on phones */
+    gap: 28px;
+}
+
+.site-footer h2,
+.site-footer h3 {
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.site-footer h3 {
+    font-size: 1.05rem;
+}
+
+.site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer li {
+    margin-bottom: 8px;
+}
+
+.site-footer a {
+    color: #e0e7ff;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+address {
+    font-style: normal;           /* browsers make <address> italic by default */
+}
+
+/* GRID SPANNING: this row stretches across ALL footer columns */
+.footer-bottom {
+    grid-column: 1 / -1;          /* from the first line to the last line */
+    margin: 8px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(199, 210, 254, 0.25);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.footer-bottom a {
+    margin-left: 8px;
+}
+
+
+/* =========================================================
+   16. RESPONSIVE DESIGN  (MEDIA QUERIES)
+   ========================================================= */
+
+/* ---------- TABLET: screens 768px and wider ---------- */
+@media (min-width: 768px) {
+
+    .container {
+        padding: 0 24px;
+    }
+
+    /* Hero: text and image side by side */
+    .hero {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 40px 32px;
+    }
+
+    .hero-text {
+        flex: 3;                  /* text gets 3 parts of the space... */
+    }
+
+    .hero-image {
+        flex: 2;                  /* ...and the image gets 2 parts */
+        max-width: 300px;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    /* Courses: 2 cards per row */
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* GRID SPANNING: the featured card takes up 2 columns */
+    .featured {
+        grid-column: span 2;
+        flex-direction: row;      /* image on the left, text on the right */
+    }
+
+    .featured img {
+        width: 45%;
+        aspect-ratio: auto;
+        object-fit: contain;      /* show the whole image, no cropping */
+        background-color: #fff1e6;
+    }
+
+    /* Learning path: steps sit in rows and wrap */
+    .path-steps {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .path-steps li {
+        flex: 1 1 220px;          /* grow, shrink, start at 220px wide */
+    }
+
+    /* Figure and text side by side */
+    .info-block {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .info-block > * {
+        flex: 1;
+    }
+
+    /* Two study tool cards side by side */
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Resources: 2 columns */
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Sidebar (still below the main content): cards in a 2 x 2 grid */
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Footer: 2 columns */
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ---------- DESKTOP: screens 1024px and wider ---------- */
+@media (min-width: 1024px) {
+
+    /* Header: logo on the left, menu on the right, in one row.
+       position: sticky keeps it at the top while you scroll. */
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header-inner {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .nav-list {
+        justify-content: flex-end;
+        gap: 4px;
+    }
+
+    .nav-list a {
+        padding: 8px 12px;
+        font-size: 0.95rem;
+    }
+
+    /* Leave room for the sticky header when jumping to a section */
+    section[id] {
+        scroll-margin-top: 100px;
+    }
+
+    /* PAGE LAYOUT: main content (flexible) + sidebar (300px) */
+    .page-layout {
+        grid-template-columns: 1fr 300px;
+        align-items: start;
+    }
+
+    /* GRID ITEM PLACEMENT: put each part in its own column */
+    main {
+        grid-column: 1;
+    }
+
+    .sidebar {
+        grid-column: 2;
+        display: flex;            /* back to a single stacked column */
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    /* Courses: 3 cards per row (the featured card still spans 2) */
+    .course-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Video and its description side by side */
+    .video-lesson {
+        grid-template-columns: 3fr 2fr;
+        align-items: center;
+    }
+
+    /* Resources: 4 columns */
+    .resource-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Footer: 4 columns of different widths */
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    }
+}

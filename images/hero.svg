@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420">
+  <!-- soft background shapes -->
+  <circle cx="270" cy="200" r="180" fill="#e0e7ff"/>
+  <circle cx="440" cy="80" r="34" fill="#fde68a"/>
+  <circle cx="80" cy="110" r="18" fill="#c7d2fe"/>
+  <!-- desk -->
+  <rect x="30" y="340" width="460" height="14" rx="7" fill="#312e81"/>
+  <!-- laptop screen -->
+  <rect x="150" y="150" width="240" height="160" rx="12" fill="#1e1b4b"/>
+  <rect x="162" y="162" width="216" height="136" rx="6" fill="#272463"/>
+  <!-- code lines on screen -->
+  <rect x="176" y="178" width="60" height="9" rx="4" fill="#f472b6"/>
+  <rect x="242" y="178" width="40" height="9" rx="4" fill="#93c5fd"/>
+  <rect x="190" y="198" width="80" height="9" rx="4" fill="#fcd34d"/>
+  <rect x="276" y="198" width="50" height="9" rx="4" fill="#a7f3d0"/>
+  <rect x="190" y="218" width="110" height="9" rx="4" fill="#93c5fd"/>
+  <rect x="204" y="238" width="70" height="9" rx="4" fill="#a7f3d0"/>
+  <rect x="280" y="238" width="60" height="9" rx="4" fill="#f472b6"/>
+  <rect x="190" y="258" width="90" height="9" rx="4" fill="#fcd34d"/>
+  <rect x="176" y="278" width="60" height="9" rx="4" fill="#f472b6"/>
+  <!-- laptop base -->
+  <path d="M120 318h300l-14 22H134z" fill="#4338ca"/>
+  <rect x="245" y="318" width="50" height="6" rx="3" fill="#818cf8"/>
+  <!-- stack of books -->
+  <rect x="48" y="312" width="92" height="28" rx="4" fill="#f59e0b"/>
+  <rect x="56" y="286" width="80" height="26" rx="4" fill="#10b981"/>
+  <rect x="44" y="262" width="88" height="24" rx="4" fill="#ef4444"/>
+  <rect x="60" y="270" width="56" height="4" rx="2" fill="#fecaca"/>
+  <rect x="68" y="296" width="52" height="4" rx="2" fill="#a7f3d0"/>
+  <rect x="60" y="322" width="62" height="4" rx="2" fill="#fde68a"/>
+  <!-- mug -->
+  <rect x="428" y="290" width="40" height="50" rx="8" fill="#ffffff" stroke="#312e81" stroke-width="4"/>
+  <path d="M468 302c14 0 14 26 0 26" fill="none" stroke="#312e81" stroke-width="4"/>
+  <path d="M440 278c-6-10 6-14 0-24M456 278c-6-10 6-14 0-24" fill="none" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+  <!-- plant -->
+  <path d="M440 200c-20-30 0-60 10-70 4 30 12 50-10 70z" fill="#34d399"/>
+  <path d="M446 205c30-20 46-6 54 4-26 8-40 8-54-4z" fill="#10b981"/>
+  <!-- floating code bubble -->
+  <rect x="60" y="150" width="96" height="56" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="4"/>
+  <text x="108" y="187" font-family="monospace" font-size="26" font-weight="bold" fill="#4f46e5" text-anchor="middle">&lt;/&gt;</text>
+  <!-- light bulb idea -->
+  <circle cx="400" cy="120" r="22" fill="#fbbf24"/>
+  <rect x="391" y="140" width="18" height="12" rx="3" fill="#78716c"/>
+  <path d="M400 84v-12M428 94l8-8M372 94l-8-8" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+</svg>
